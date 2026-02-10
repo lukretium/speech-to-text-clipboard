@@ -1,0 +1,47 @@
+# Sprach-zu-Text & Clipboard – Konfiguration
+# Kopiere nach config.yaml und passe an.
+
+# Taste zum Aufnehmen: gedrückt halten = Aufnahme, loslassen = Stopp & in Clipboard
+# Unterstützt: ctrl_r (Right Control), ctrl (Control), alt_r, shift_r
+push_to_talk_key: "ctrl_r"
+
+# Nach dem Kopieren automatisch Einfügen (Cmd+V / Strg+V) ins aktuell fokussierte Feld
+auto_paste: true
+
+# Sprache für Whisper (ISO 639-1): "en" = Englisch, "de" = Deutsch. Leer = Auto (kann mischen).
+language: "en"
+
+# Whisper (Speech-to-Text)
+whisper:
+  # backend: "openai" = API (LiteLLM/OpenAI), "local" = faster-whisper (schnell, offline)
+  backend: "openai"
+  model: "whisper-1"   # bei backend openai: Modellname im Proxy bzw. whisper-1
+  # Optional: Kontexthinweis (z.B. "English dictation." oder Fachbegriffe)
+  prompt: null
+  # Nur bei backend "local" (faster-whisper): Modellgröße (tiny, base, small, medium, large-v3)
+  local_model: "small"
+  # API-Key bei openai: OPENAI_API_KEY in .env
+
+# Optional: LLM nach der Transkription (Superwhisper-ähnlich)
+# Verbessert/Kürzt/Formatiert den Text vor dem Clipboard
+llm:
+  enabled: true
+  # LiteLLM: viele Anbieter, Modell einfach tauschen
+  # Beispiele: openai/gpt-4o-mini, anthropic/claude-3-5-haiku,
+  #            ollama/llama3.2, openrouter/google/gemini-2.0-flash
+  model: "openai/gpt-4o-mini"
+  system_prompt: |
+    You edit transcribed dictation text only minimally.
+    Allowed: Remove fillers (um, uh, hm, like), fix obvious transcription
+    typos, drop duplicate words or repetitions.
+    Not allowed: Rephrasing, changing style, "improving" sentence structure,
+    shortening or adding content. Keep tone and wording as close to the
+    original as possible. Output only the edited text, no explanations.
+  # API-Keys: OPENAI_API_KEY, ANTHROPIC_API_KEY etc. in .env
+
+# Audio
+audio:
+  sample_rate: 16000   # von Whisper empfohlen
+  channels: 1
+  # Gerät-Index (None = Standard-Mikrofon)
+  input_device: null
